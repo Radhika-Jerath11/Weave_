@@ -1,0 +1,140 @@
+.graph-page {
+  --cream: #F4EFE1;
+  --panel: #EFE7D5;
+  --ink: #2B2A20;
+  --soft: #5B5847;
+  --olive: #4E5C36;
+  --olive-d: #33402A;
+  --sage: #A6B382;
+  --gold: #C08A3D;
+  --line: rgba(43, 42, 32, 0.16);
+
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+}
+
+.graph-page header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.graph-page h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  margin: 0;
+}
+
+.graph-page h1 small {
+  font: 500 13px 'Inter', sans-serif;
+  color: var(--soft);
+  margin-left: 10px;
+}
+
+.graph-page a {
+  color: var(--olive-d);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.graph-page a:hover {
+  text-decoration: underline;
+}
+
+.graph-page .summary {
+  margin: 22px 32px 0;
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.graph-page .legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 14px 32px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.graph-page .legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  border: 1.5px solid var(--olive);
+}
+
+.graph-page .canvas {
+  margin: 0 32px 40px;
+  overflow: auto;
+  background: #FAF6EA;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.graph-page .node {
+  cursor: pointer;
+}
+
+.graph-page .node rect {
+  stroke-width: 1.5;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.graph-page .node text {
+  font: 600 12.5px 'Inter', sans-serif;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.graph-page .node .sub {
+  font: 500 10.5px 'Inter', sans-serif;
+  fill: var(--soft);
+}
+
+.graph-page .node:hover rect {
+  filter: drop-shadow(0 3px 5px rgba(43, 42, 32, 0.25));
+}
+
+.graph-page .graph-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  max-width: 520px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #F6F1E4;
+  opacity: 0;
+  transition: 0.3s;
+  pointer-events: none;
+}
+
+.graph-page .graph-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.graph-page .graph-toast.err {
+  background: #8A4A34;
+}
+
+.graph-page .graph-toast.ok {
+  background: var(--olive);
+}

@@ -1,62 +1,58 @@
-
-import { useState } from 'react'
-import './App.css'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { AcceptInvitePage } from './pages/AcceptInvitePage';
+import { DashboardPage } from './pages/DashboardPage';
+import { GraphPage } from './pages/GraphPage';
+import { LandingPage } from './pages/LandingPage';
+import { LoginPage } from './pages/LoginPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { SignupPage } from './pages/SignupPage';
+import { TeamPage } from './pages/TeamPage';
 
 function App() {
-  const [page, setPage] = useState('login')
-
   return (
-    <div className="app">
-      <aside className="auth-brand">
-        <h1>Weave<span>.</span></h1>
-        <p>Bring your team's work together.</p>
-      </aside>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/landing" element={<LandingPage />} />
+          <Route path="/landing.html" element={<Navigate to="/" replace />} />
 
-      <main className="auth-container">
-        <div className="auth-card">
-          <h2>{page === 'login' ? 'Welcome back' : 'Create your account'}</h2>
-          <p>
-            {page === 'login'
-              ? 'Log in to continue to your workspace.'
-              : 'Get started with your team today.'}
-          </p>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/login.html" element={<Navigate to="/login" replace />} />
 
-          <form onSubmit={(e) => e.preventDefault()}>
-            {page === 'signup' && (
-              <label>
-                Full name
-                <input type="text" placeholder="Enter your name" required />
-              </label>
-            )}
+          <Route path="/signup" element={<SignupPage />} />
+          <Route
+            path="/signup.html"
+            element={<Navigate to="/signup" replace />}
+          />
 
-            <label>
-              Email address
-              <input type="email" placeholder="you@example.com" required />
-            </label>
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route
+            path="/index.html"
+            element={<Navigate to="/dashboard" replace />}
+          />
 
-            <label>
-              Password
-              <input type="password" placeholder="Enter your password" required />
-            </label>
+          <Route path="/team" element={<TeamPage />} />
+          <Route path="/team.html" element={<Navigate to="/team" replace />} />
 
-            <button type="submit">
-              {page === 'login' ? 'Log in' : 'Create account'}
-            </button>
-          </form>
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route
+            path="/profile.html"
+            element={<Navigate to="/profile" replace />}
+          />
 
-          <div className="auth-switch">
-            {page === 'login' ? "Don't have an account?" : 'Already have an account?'}
-            <button
-              type="button"
-              onClick={() => setPage(page === 'login' ? 'signup' : 'login')}
-            >
-              {page === 'login' ? 'Sign up' : 'Log in'}
-            </button>
-          </div>
-        </div>
-      </main>
-    </div>
-  )
+          <Route path="/graph" element={<GraphPage />} />
+          <Route path="/graph.html" element={<GraphPage />} />
+
+          <Route path="/accept-invite" element={<AcceptInvitePage />} />
+          <Route path="/accept-invite.html" element={<AcceptInvitePage />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
 }
 
-export default App
+export default App;

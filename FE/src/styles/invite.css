@@ -1,0 +1,336 @@
+.invite-page {
+  --cream: #F4EFE1;
+  --card: #FFFDF7;
+  --ink: #2B2A20;
+  --ink-soft: #5C5847;
+  --olive-700: #4E5C36;
+  --olive-800: #3E4B2B;
+  --gold: #C08A3D;
+  --line: rgba(43, 42, 32, 0.12);
+  --green-bg: #EAF0DF;
+  --green-border: #C8D8B6;
+  --green-text: #2F401C;
+  --warn-bg: #F9EBE6;
+  --warn-border: #E8C8BE;
+  --warn-text: #8E3A24;
+
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.invite-page::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192, 138, 61, 0.07) 0%, rgba(78, 92, 54, 0.03) 60%, transparent 100%);
+  top: -150px;
+  right: -100px;
+  pointer-events: none;
+}
+
+.invite-page::after {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(78, 92, 54, 0.08) 0%, rgba(192, 138, 61, 0.02) 60%, transparent 100%);
+  bottom: -150px;
+  left: -100px;
+  pointer-events: none;
+}
+
+.invite-page .invite-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 16px 40px rgba(43, 42, 32, 0.08), 0 2px 6px rgba(43, 42, 32, 0.04);
+  animation: inviteCardAppear 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes inviteCardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.invite-page .brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.invite-page .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--olive-800);
+  text-decoration: none;
+}
+
+.invite-page .logo-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--olive-700);
+  color: #F4EFE1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.invite-page .tag-pill {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  background: rgba(192, 138, 61, 0.12);
+  color: var(--gold);
+  border-radius: 12px;
+  border: 1px solid rgba(192, 138, 61, 0.25);
+}
+
+.invite-page .inviter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  background: #F1ECE0;
+  border-radius: 24px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+  border: 1px solid rgba(43, 42, 32, 0.08);
+}
+
+.invite-page .inviter-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--olive-700);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.invite-page h1.invite-title {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.invite-page p.invite-desc {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0 0 22px;
+}
+
+.invite-page .board-preview-box {
+  background: #FAF6ED;
+  border: 1px solid rgba(78, 92, 54, 0.18);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.invite-page .board-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #E8EFE0;
+  color: var(--olive-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.invite-page .board-info {
+  flex: 1;
+}
+
+.invite-page .board-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.invite-page .board-meta {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.invite-page .recipient-box {
+  background: rgba(43, 42, 32, 0.04);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.invite-page .recipient-box strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.invite-page .alert-banner {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.invite-page .alert-banner.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+}
+
+.invite-page .alert-banner.ok {
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  color: var(--green-text);
+}
+
+.invite-page .action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.invite-page .btn-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--olive-700);
+  color: #F8F5EE;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 11px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(78, 92, 54, 0.24);
+  transition: all 0.18s ease;
+}
+
+.invite-page .btn-main:hover {
+  background: var(--olive-800);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(78, 92, 54, 0.3);
+}
+
+.invite-page .btn-main:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.invite-page .btn-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 20px;
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.invite-page .btn-sub:hover {
+  background: rgba(43, 42, 32, 0.04);
+  border-color: rgba(43, 42, 32, 0.22);
+}
+
+.invite-page .loader-state {
+  text-align: center;
+  padding: 30px 0;
+}
+
+.invite-page .spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(78, 92, 54, 0.18);
+  border-top-color: var(--olive-700);
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  animation: inviteSpin 0.8s linear infinite;
+}
+
+@keyframes inviteSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.invite-page .celebrate-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--green-bg);
+  color: var(--olive-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin: 0 auto 16px;
+}
