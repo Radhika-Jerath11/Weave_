@@ -21,3 +21,5 @@ yarn-error.log*
 # IDE / Editor Files
 .vscode/
 .idea/
+
+dist/
