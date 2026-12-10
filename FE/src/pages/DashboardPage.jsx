@@ -23,6 +23,7 @@ import {
 } from '../utils/dueDateNotifier';
 import { getDependents } from '../utils/taskManager';
 
+
 const OFFLINE_MSG = "Can't reach the server — is the backend running?";
 const errText = (err) => (err.status === undefined ? OFFLINE_MSG : err.message);
 

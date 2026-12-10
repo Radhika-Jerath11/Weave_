@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
@@ -49,6 +50,7 @@ export function AppShell({
         setNotifOpen(false);
       }
     }
+
     document.addEventListener('click', handleOutsideClick);
     return () => document.removeEventListener('click', handleOutsideClick);
   }, []);
@@ -63,6 +65,7 @@ export function AppShell({
 
   function handleLogout(e) {
     e.preventDefault();
+
     if (onLogoutClick) {
       onLogoutClick();
     } else {
@@ -103,6 +106,7 @@ export function AppShell({
               <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
+
           <Link to="/" className="logo">
             <div className="logo-icon">
               <LogoIcon size={20} />
@@ -125,6 +129,7 @@ export function AppShell({
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
               </svg>
+
               <input
                 type="text"
                 placeholder="Search tasks..."
@@ -172,12 +177,15 @@ export function AppShell({
                     <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
                     <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
                   </svg>
+
                   <span
                     className={`notification-badge${dueNotifications.length === 0 ? ' hidden' : ''}`}
                   />
                 </button>
+
                 <div className={`notif-dropdown${notifOpen ? ' open' : ''}`}>
                   <div className="notif-dropdown-header">Notifications</div>
+
                   <div className="notif-dropdown-list">
                     {dueNotifications.length === 0 ? (
                       <div className="notif-dropdown-empty">
@@ -198,6 +206,7 @@ export function AppShell({
                   </div>
                 </div>
               </div>
+
               <Link to="/profile" className="user-profile">
                 <div className="avatar">
                   {displayName.charAt(0).toUpperCase()}
@@ -237,6 +246,7 @@ export function AppShell({
                   <span>Dashboard</span>
                 </a>
               </li>
+
               <li>
                 <a
                   href="/dashboard?tab=dependencies"
@@ -259,6 +269,7 @@ export function AppShell({
                   <span>Dependencies</span>
                 </a>
               </li>
+
               <li>
                 <a
                   href="/dashboard?tab=activity"
@@ -278,6 +289,30 @@ export function AppShell({
                   <span>Activity</span>
                 </a>
               </li>
+
+              {/* Analytics - Added between Activity and Team */}
+              <li>
+                <Link
+                  to="/analytics"
+                  className={`nav-item${activeNav === 'analytics' ? ' active' : ''}`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M3 3v18h18" />
+                    <rect x="7" y="12" width="3" height="6" />
+                    <rect x="14" y="7" width="3" height="11" />
+                  </svg>
+                  <span>Analytics</span>
+                </Link>
+              </li>
+
               <li>
                 <Link
                   to="/team"
@@ -299,6 +334,7 @@ export function AppShell({
                   <span>Team</span>
                 </Link>
               </li>
+
               {(showProfileLinkInSidebar || activeNav === 'profile') && (
                 <li>
                   <Link
