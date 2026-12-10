@@ -29,6 +29,10 @@ exports.getBoards = async (req, res) => {
 exports.createBoard = async (req, res) => {
   const name = String(req.body.name || '').trim();
   if (!name) throw new HttpError(400, 'Board name is required');
+  const existing = await Board.findOne({ owner: req.userId, name }).select('name');
+  if (existing) {
+    return res.json({ _id: existing._id, name: existing.name, isOwner: true });
+  }
   const board = await Board.create({ name, owner: req.userId });
   res.status(201).json({ _id: board._id, name: board.name, isOwner: true });
 };

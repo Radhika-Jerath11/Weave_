@@ -80,6 +80,7 @@ export function DashboardPage() {
     async function loadBoard() {
       try {
         const boards = await Weave.listBoards();
+        if (cancelled) return;
         const picked =
           Weave.pickBoard(boards) ||
           (await Weave.createBoard(`${displayName}'s Board`));
