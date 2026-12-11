@@ -1,11 +1,13 @@
 import { io } from 'socket.io-client';
 
-const ORIGIN =
+const ORIGIN = (
   import.meta.env.VITE_API_URL ||
-  localStorage.getItem('weave_api_origin') ||
-  (['localhost', '127.0.0.1'].includes(window.location.hostname)
+  (typeof window !== 'undefined' && localStorage.getItem('weave_api_origin')) ||
+  (typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1'].includes(window.location.hostname)
     ? 'http://localhost:5000'
-    : 'https://weave-p5zh.onrender.com');
+    : 'https://weave-p5zh.onrender.com')
+).replace(/\/+$/, '');
 
 const API = ORIGIN + '/api';
 const TOKEN = 'weave_token';
