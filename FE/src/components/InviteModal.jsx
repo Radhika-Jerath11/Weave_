@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+// Content of the invite modal
 function InviteModalContent({ onClose, onInvite, onCopyLink }) {
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
@@ -7,6 +8,7 @@ function InviteModalContent({ onClose, onInvite, onCopyLink }) {
   const [result, setResult] = useState(null);
   const [copied, setCopied] = useState(false);
 
+   // Handle invitation form submission
   async function handleSubmit(e) {
     e.preventDefault();
     const cleanEmail = email.trim();
