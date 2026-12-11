@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { isLocked } from '../utils/dependencyGraph';
 
+// Calculate the level of each task based on its dependencies
 function computeLevels(tasks) {
   const byId = new Map(tasks.map((t) => [t.id, t]));
   const cache = new Map();
 
+    // Find the level of a task
   function levelOf(taskId, seen) {
     if (cache.has(taskId)) return cache.get(taskId);
     const nextSeen = seen || new Set();
